@@ -1,0 +1,23 @@
+[Unit]
+Description=jmeact3_t4 - CRUD Spring Boot (Productos y Categorias)
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/jmeact3_t4
+# La contrasena NO va en este archivo si el VPS es compartido; mejor
+# ponerla en /opt/jmeact3_t4/.env y cargarla con EnvironmentFile.
+# Si usas EnvironmentFile, descomenta la siguiente linea y quita
+# DB_PASSWORD de Environment:
+# EnvironmentFile=/opt/jmeact3_t4/.env
+Environment=PORT=8102
+Environment=DB_URL=jdbc:mysql://localhost:3306/jmeact3_t4?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+Environment=DB_USER=root
+Environment=DB_PASSWORD=CAMBIA_ESTA_PASSWORD
+ExecStart=/usr/bin/java -jar /opt/jmeact3_t4/jmeact3_t4-0.0.1-SNAPSHOT.jar
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

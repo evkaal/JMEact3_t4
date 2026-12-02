@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos - jmeact3_t4</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header><h1>Productos</h1></header>
+<nav>
+    
+    <a th:href="@{/productos}">Productos</a>
+    <a th:href="@{/categorias}">Categorias</a>
+    <a th:href="@{/api/productos}">API Productos (JSON)</a>
+     <a th:href="@{/api/categorias}">API Categorias (JSON)</a>
+</nav>
+<main>
+    <h2>Lista de productos</h2>
+    <a class="btn" th:href="@{/productos/nuevo}">+ Nuevo producto</a>
+
+    <p class="vacio" th:if="${#lists.isEmpty(productos)}">Aun no hay productos. Crea primero una categoria y luego un producto.</p>
+
+    <table th:unless="${#lists.isEmpty(productos)}">
+        <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Categoria</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${productos}">
+                <td th:text="${p.id}">1</td>
+                <td th:text="${p.nombre}">Laptop</td>
+                <td th:text="${'$' + p.precio}">$12999.0</td>
+                <!-- La relacion: se muestra el NOMBRE de la categoria, no solo su id -->
+                <td th:text="${p.categoria != null ? p.categoria.nombre : 'Sin categoria'}">Electronica</td>
+                <td>
+                    <span class="acciones">
+                        <a class="btn btn-secondary" th:href="@{/productos/editar/{id}(id=${p.id})}">Editar</a>
+                        <form th:action="@{/productos/eliminar/{id}(id=${p.id})}" method="post"
+                              onsubmit="return confirm('¿Eliminar este producto?');">
+                            <button class="btn btn-danger" type="submit">Eliminar</button>
+                        </form>
+                    </span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

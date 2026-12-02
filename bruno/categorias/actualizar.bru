@@ -1,0 +1,21 @@
+meta {
+  name: Actualizar categoria
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/api/categorias/1
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "nombre": "Electronica y computo"
+  }
+}

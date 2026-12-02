@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo} + ' - Categorias'">Categoria</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header><h1 th:text="${titulo}">Nueva categoria</h1></header>
+<nav>
+   
+    <a th:href="@{/productos}">Productos</a>
+    <a th:href="@{/categorias}">Categorias</a>
+</nav>
+<main>
+    <form th:object="${categoria}"
+          th:action="${categoria.id == null} ? @{/categorias/guardar} : @{/categorias/actualizar/{id}(id=${categoria.id})}"
+          method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" th:field="*{nombre}" placeholder="Ej. Electronica" required>
+        <div class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+
+        <button class="btn" type="submit">Guardar</button>
+        <a class="btn btn-secondary" th:href="@{/categorias}">Cancelar</a>
+    </form>
+</main>
+</body>
+</html>

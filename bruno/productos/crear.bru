@@ -1,0 +1,25 @@
+meta {
+  name: Crear producto
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/productos
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "nombre": "Mouse inalambrico",
+    "precio": 499.00,
+    "categoria": {
+      "id": 1
+    }
+  }
+}

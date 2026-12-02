@@ -1,0 +1,25 @@
+meta {
+  name: Actualizar producto
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/productos/1
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "nombre": "Laptop HP 15",
+    "precio": 11999.00,
+    "categoria": {
+      "id": 1
+    }
+  }
+}

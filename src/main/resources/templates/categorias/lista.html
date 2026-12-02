@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Categorias - jmeact3_t4</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header><h1>Categorias</h1></header>
+<nav>
+    
+    <a th:href="@{/productos}">Productos</a>
+    <a th:href="@{/categorias}">Categorias</a>
+     <a th:href="@{/api/productos}">API Productos (JSON)</a>
+    <a th:href="@{/api/categorias}">API Categorias (JSON)</a>
+</nav>
+<main>
+    <h2>Lista de categorias</h2>
+    <a class="btn" th:href="@{/categorias/nuevo}">+ Nueva categoria</a>
+
+    <p class="vacio" th:if="${#lists.isEmpty(categorias)}">Aun no hay categorias.</p>
+
+    <table th:unless="${#lists.isEmpty(categorias)}">
+        <thead>
+            <tr><th>ID</th><th>Nombre</th><th>N.º de productos</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${categorias}">
+                <td th:text="${c.id}">1</td>
+                <td th:text="${c.nombre}">Electronica</td>
+                <td th:text="${c.productos != null ? #lists.size(c.productos) : 0}">0</td>
+                <td>
+                    <span class="acciones">
+                        <a class="btn btn-secondary" th:href="@{/categorias/editar/{id}(id=${c.id})}">Editar</a>
+                        <form th:action="@{/categorias/eliminar/{id}(id=${c.id})}" method="post"
+                              onsubmit="return confirm('¿Eliminar esta categoria? Tambien se eliminaran sus productos.');">
+                            <button class="btn btn-danger" type="submit">Eliminar</button>
+                        </form>
+                    </span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
