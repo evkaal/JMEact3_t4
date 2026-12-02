@@ -22,7 +22,7 @@
 
     <table th:unless="${#lists.isEmpty(productos)}">
         <thead>
-            <tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Categoria</th><th>Acciones</th></tr>
+            <tr><th>ID</th><th>Nombre</th><th>Precios Codigo</th><th>Categoria</th><th>Acciones</th></tr>
         </thead>
         <tbody>
             <tr th:each="p : ${productos}">
