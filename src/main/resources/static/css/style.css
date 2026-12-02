@@ -11,7 +11,7 @@ h2 { margin-top: 0; }
 table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e5e5; }
 th { background: #f0f3f6; }
-.btn { display: inline-block; background: #1f6feb; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
+.btn { display: inline-block; background: #1feb6d; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
 .btn:hover { background: #1859c2; }
 .btn-danger { background: #d1242f; }
 .btn-danger:hover { background: #a81e26; }
